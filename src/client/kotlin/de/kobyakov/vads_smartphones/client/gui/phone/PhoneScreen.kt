@@ -1,6 +1,7 @@
 package de.kobyakov.vads_smartphones.client.gui.phone
 
 import de.kobyakov.vads_smartphones.VadsSmartphones
+import de.kobyakov.vads_smartphones.client.gui.widget.background.BackgroundImageCompatible
 import de.kobyakov.vads_smartphones.client.registry.VadsSmartphonesClientPhoneApplicationRegistry
 import de.kobyakov.vads_smartphones.client.util.PhoneApplicationFactoryAndSupplierHolder
 import de.kobyakov.vads_smartphones.client.util.PhoneApplicationFactoryAndSupplierHolder.Companion.construct
@@ -134,7 +135,7 @@ open class PhoneScreen(
         this.currentPhoneAppScreenLayout = null
     }
 
-    private fun addScrollableWidget(x: Int, y: Int) {
+    private fun addPhoneApplicationScreenWidget(x: Int, y: Int) {
         // Get out factories for the current application
         val (layoutFactory, layoutElementsSupplier) = VadsSmartphonesClientPhoneApplicationRegistry.getFactoryAndSupplierMethod(
             this.profile.currentApplication
@@ -146,6 +147,20 @@ open class PhoneScreen(
             phoneItemDisplayWidth,
             phoneItemDisplayHeight
         ).positionedAt(x, y)
+        // Background image handling
+        if (this.currentPhoneAppScreenLayout is BackgroundImageCompatible
+            && this.profile.backgroundImageLookupMap[this.profile.currentApplication] != null
+        ) {
+            // We need this cast as we know for certain that we passed the check but Kotlin thinks
+            // that the property might change
+            try {
+                (this.currentPhoneAppScreenLayout as BackgroundImageCompatible)
+                    .setBackground(this.profile.backgroundImageLookupMap[this.profile.currentApplication])
+            } catch (e: ClassCastException) {
+                //If we had a race condition or similar, we just don't render if we are not Background compatible
+            }
+        }
+
         // Prepare the inner workings
         this.currentPhoneAppScreenLayout?.arrangeElements()
         this.currentPhoneAppScreenLayout?.visitChildren {
@@ -160,7 +175,7 @@ open class PhoneScreen(
         val phoneOn = phoneItemStack[VadsSmartphonesDataComponents.PHONE_ON_OFF]!!
         if (phoneOn) {
             if (this.currentPhoneAppScreenLayout == null) {
-                addScrollableWidget(x, y)
+                addPhoneApplicationScreenWidget(x, y)
             }
         } else {
             // This will remove any widget if it is shown. Can be nullable, not problem there
@@ -204,7 +219,6 @@ open class PhoneScreen(
             )
         }
 
-        private val DEBUG_DISPLAY_TEXTURE = VadsSmartphones.id("textures/gui/debug_phone_gui_screen.png")
         private val PHONE_GUI_BACKGROUND_TEXTURE = VadsSmartphones.id("textures/gui/phone_background_colorless.png")
         private val PHONE_GUI_CORNERS_TEXTURE =
             VadsSmartphones.id("textures/gui/phone_foreground_corners_colorless.png")
@@ -229,60 +243,4 @@ open class PhoneScreen(
             )
         }
     }
-
-    // This is DEBUG TODO
-    //val widgetWidth = phoneItemDisplayWidth
-    //        val content = LinearLayout.vertical().spacing(2)
-    //        content.addChild(
-    //            StringWidget(
-    //                Component.translatable("debug"),
-    //                this.font
-    //            ).also { it.setMaxWidth(widgetWidth) })
-    //        content.addChild(
-    //            Button.builder(Component.translatable("test"), { btn -> }).width(widgetWidth).build()
-    //        )
-    //        content.addChild(
-    //            Button.builder(Component.translatable("test"), { btn -> }).width(widgetWidth).build()
-    //        )
-    //        content.addChild(
-    //            Button.builder(Component.translatable("test"), { btn -> }).width(widgetWidth).build()
-    //        )
-    //        content.addChild(
-    //            Button.builder(Component.translatable("test"), { btn -> }).width(widgetWidth).build()
-    //        )
-    //        content.addChild(
-    //            Button.builder(Component.translatable("test"), { btn -> }).width(widgetWidth).build()
-    //        )
-    //        content.addChild(
-    //            Button.builder(Component.translatable("test"), { btn -> }).width(widgetWidth).build()
-    //        )
-    //        content.addChild(
-    //            Button.builder(Component.translatable("test")) { btn -> }.width(widgetWidth).build()
-    //        )
-    //        content.addChild(
-    //            Button.builder(Component.translatable("test"), { btn -> }).width(widgetWidth).build()
-    //        )
-    //        content.addChild(
-    //            Button.builder(Component.translatable("test"), { btn -> }).width(widgetWidth).build()
-    //        )
-    //        content.addChild(
-    //            Button.builder(Component.translatable("test"), { btn -> }).width(widgetWidth).build()
-    //        )
-    //        val scrollableLayout = CustomizableScrollableLayout.builder()
-    //            .minecraft(Minecraft.getInstance())
-    //            .content(content)
-    //            .maxHeight(phoneItemDisplayHeight)
-    //            .maxWidth(phoneItemDisplayWidth)
-    //            .reserveStrategy(CustomizableScrollableLayout.ReserveStrategy.BOTH)
-    //            .scrollbarSpacing(2)
-    //            .scrollbarSettings(
-    //                ScrollbarSettingsUtils.settingsWithDefaultScroller(
-    //                    2,
-    //                    32,
-    //                    10,
-    //                    true
-    //                )
-    //            )
-    //            .build()
-    //            .positionedAt(x, y)
 }

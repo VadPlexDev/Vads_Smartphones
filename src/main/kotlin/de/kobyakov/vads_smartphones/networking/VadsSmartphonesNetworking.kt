@@ -4,15 +4,19 @@ import de.kobyakov.vads_smartphones.VadsSmartphones.LOGGER
 import de.kobyakov.vads_smartphones.VadsSmartphones.MOD_ID
 import de.kobyakov.vads_smartphones.data.VadsSmartphonesDataComponents
 import de.kobyakov.vads_smartphones.data.VadsSmartphonesDataComponents.LAST_CHARGE_DRAIN_TICK
+import de.kobyakov.vads_smartphones.data.VadsSmartphonesDataComponents.PHONE_PROFILE
 import de.kobyakov.vads_smartphones.data.VadsSmartphonesDataComponents.PHONE_TURNED_OFF_TICK
 import de.kobyakov.vads_smartphones.networking.payload.PhoneOnOffPacketPayload
+import de.kobyakov.vads_smartphones.networking.payload.PhoneProfilePacketPayload
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking
 
 fun initializeNetworking() {
 
     PayloadTypeRegistry.serverboundPlay().register(PhoneOnOffPacketPayload.TYPE, PhoneOnOffPacketPayload.CODEC)
+    PayloadTypeRegistry.serverboundPlay().register(PhoneProfilePacketPayload.TYPE, PhoneProfilePacketPayload.CODEC)
 
+    //PhoneOnOffPacketPayload
     ServerPlayNetworking.registerGlobalReceiver(
         PhoneOnOffPacketPayload.TYPE
     ) { payload, _ ->
@@ -29,6 +33,12 @@ fun initializeNetworking() {
         else {
             payload.targetItemStack[PHONE_TURNED_OFF_TICK] = payload.gameTime
         }
+    }
+
+    //PhoneProfilePackoutLayout
+    ServerPlayNetworking.registerGlobalReceiver(PhoneProfilePacketPayload.TYPE) { payload, _ ->
+        // Ensure that the itemStack is registered on the server too
+        payload.targetItemStack[PHONE_PROFILE] = payload.phoneProfile
     }
     LOGGER.info("Initializing networking for $MOD_ID")
 }

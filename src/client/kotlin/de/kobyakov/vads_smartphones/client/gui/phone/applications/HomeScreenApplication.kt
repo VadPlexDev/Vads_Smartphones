@@ -4,12 +4,9 @@ import de.kobyakov.vads_smartphones.client.gui.layout.CustomizableScrollableLayo
 import de.kobyakov.vads_smartphones.client.gui.phone.PhoneScreen
 import de.kobyakov.vads_smartphones.client.gui.widget.scroll.ScrollbarSettingsUtils
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.components.Button
-import net.minecraft.client.gui.components.StringWidget
 import net.minecraft.client.gui.layouts.Layout
 import net.minecraft.client.gui.layouts.LayoutElement
 import net.minecraft.client.gui.layouts.LinearLayout
-import net.minecraft.network.chat.Component
 
 object HomeScreenApplication {
     fun createCustomizableScrollBarForHomescreen(
@@ -47,42 +44,8 @@ object HomeScreenApplication {
         val width = phoneScreen.phoneItemDisplayWidth
         val font = phoneScreen.font
         val content = LinearLayout.vertical().spacing(2)
-        content.addChild(
-            StringWidget(
-                Component.translatable("debug"),
-                font
-            ).also { it.setMaxWidth(width) })
-        content.addChild(
-            Button.builder(Component.translatable("test"), { btn -> }).width(width).build()
-        )
-        content.addChild(
-            Button.builder(Component.translatable("test"), { btn -> }).width(width).build()
-        )
-        content.addChild(
-            Button.builder(Component.translatable("test"), { btn -> }).width(width).build()
-        )
-        content.addChild(
-            Button.builder(Component.translatable("test"), { btn -> }).width(width).build()
-        )
-        content.addChild(
-            Button.builder(Component.translatable("test"), { btn -> }).width(width).build()
-        )
-        content.addChild(
-            Button.builder(Component.translatable("test"), { btn -> }).width(width).build()
-        )
-        content.addChild(
-            Button.builder(Component.translatable("test")) { btn -> }.width(width).build()
-        )
-        content.addChild(
-            Button.builder(Component.translatable("test"), { btn -> }).width(width).build()
-        )
-        content.addChild(
-            Button.builder(Component.translatable("test"), { btn -> }).width(width).build()
-        )
-        content.addChild(
-            Button.builder(Component.translatable("test"), { btn -> }).width(width).build()
-        )
-
+        //TODO: Add content.addChild() for dynamic applications
+        // Read applications from PhoneProfile
         return listOf(content)
     }
 }

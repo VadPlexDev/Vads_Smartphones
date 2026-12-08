@@ -13,13 +13,15 @@ import java.util.*
 data class PhoneProfile(
     val profileId: UUID,
     var currentApplication: PhoneApplication,
-    val backgroundImageLookupMap: MutableMap<PhoneApplication, Identifier>
+    val backgroundImageLookupMap: MutableMap<PhoneApplication, Identifier>,
+    val installedApplications: MutableList<PhoneApplication>
 ) {
     //No Args Constructor kept private. Is used for the empty() funcitonality. Use the NIL-UUID
     private constructor() : this(
         UUID.fromString("00000000-0000-0000-0000-000000000000"),
         VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN,
-        mutableMapOf(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN to DEBUG_DISPLAY_TEXTURE)
+        mutableMapOf(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN to DEBUG_DISPLAY_TEXTURE),
+        mutableListOf(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN)
     )
 
     companion object {
@@ -31,7 +33,8 @@ data class PhoneProfile(
         fun random() = PhoneProfile(
             UUID.randomUUID(),
             VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN,
-            mutableMapOf(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN to DEBUG_DISPLAY_TEXTURE)
+            mutableMapOf(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN to DEBUG_DISPLAY_TEXTURE),
+            mutableListOf(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN)
         )
 
         @JvmStatic
@@ -46,6 +49,11 @@ data class PhoneProfile(
                 Identifier.STREAM_CODEC
             ),
             PhoneProfile::backgroundImageLookupMap,
+            ByteBufCodecs.collection(
+                ::ArrayList,
+                PhoneApplication.STREAM_CODEC
+            ),
+            PhoneProfile::installedApplications,
             ::PhoneProfile
         )
 
@@ -57,7 +65,9 @@ data class PhoneProfile(
                 Codec.unboundedMap<PhoneApplication, Identifier>(PhoneApplication.CODEC, Identifier.CODEC)
                     // Ensure that the unmapping also is a Mutable Map (kotlin quirk)
                     .xmap({ map -> map.toMutableMap() }, { map -> map })
-                    .fieldOf("background_image_lookup_map").forGetter(PhoneProfile::backgroundImageLookupMap)
+                    .fieldOf("background_image_lookup_map").forGetter(PhoneProfile::backgroundImageLookupMap),
+                Codec.list(PhoneApplication.CODEC).fieldOf("installed_applications")
+                    .forGetter(PhoneProfile::installedApplications)
             ).apply(it, ::PhoneProfile)
         }
 

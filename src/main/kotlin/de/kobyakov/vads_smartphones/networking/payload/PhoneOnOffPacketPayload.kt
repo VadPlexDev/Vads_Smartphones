@@ -4,9 +4,8 @@ import de.kobyakov.vads_smartphones.VadsSmartphones
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
-import net.minecraft.world.item.ItemStack
 
-data class PhoneOnOffPacketPayload(val onOff: Boolean, val targetItemStack: ItemStack, val gameTime: Long) :
+data class PhoneOnOffPacketPayload(val onOff: Boolean, val targetItemStackSlot: Int, val gameTime: Long) :
     CustomPacketPayload {
     companion object {
         @JvmStatic
@@ -17,8 +16,8 @@ data class PhoneOnOffPacketPayload(val onOff: Boolean, val targetItemStack: Item
         val CODEC = StreamCodec.composite(
             ByteBufCodecs.BOOL,
             PhoneOnOffPacketPayload::onOff,
-            ItemStack.STREAM_CODEC,
-            PhoneOnOffPacketPayload::targetItemStack,
+            ByteBufCodecs.INT,
+            PhoneOnOffPacketPayload::targetItemStackSlot,
             ByteBufCodecs.LONG,
             PhoneOnOffPacketPayload::gameTime,
             ::PhoneOnOffPacketPayload

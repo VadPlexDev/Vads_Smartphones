@@ -2,10 +2,12 @@ package de.kobyakov.vads_smartphones.client.registry
 
 import de.kobyakov.vads_smartphones.VadsSmartphones.LOGGER
 import de.kobyakov.vads_smartphones.VadsSmartphones.MOD_ID
+import de.kobyakov.vads_smartphones.client.gui.phone.applications.DebugApplication
 import de.kobyakov.vads_smartphones.client.gui.phone.applications.HomeScreenApplication
 import de.kobyakov.vads_smartphones.client.util.PhoneApplicationFactoryAndSupplierHolder
 import de.kobyakov.vads_smartphones.util.VadsSmartphonesRegistries
 import de.kobyakov.vads_smartphones.util.phone.PhoneApplication
+import de.kobyakov.vads_smartphones.util.phone.VadsSmartphonesDefaultPhoneApplications.DEBUG_APP
 import de.kobyakov.vads_smartphones.util.phone.VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap
 
@@ -47,6 +49,12 @@ object VadsSmartphonesClientPhoneApplicationRegistry {
             HOME_SCREEN, PhoneApplicationFactoryAndSupplierHolder(
                 layoutFactory = HomeScreenApplication::createCustomizableScrollBarForHomescreen,
                 layoutElementsSupplier = HomeScreenApplication::homeScreenContent
+            )
+        )
+        register(
+            DEBUG_APP, PhoneApplicationFactoryAndSupplierHolder(
+                layoutFactory = HomeScreenApplication::createCustomizableScrollBarForHomescreen,
+                layoutElementsSupplier = DebugApplication::debugScreenContent
             )
         )
     }

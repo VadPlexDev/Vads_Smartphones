@@ -15,7 +15,12 @@ interface PhoneApplication {
     /**
      * Method for obtaining a icon that can be rendered in the App. The implementation is up to the specific App Stereotype
      */
-    fun getAppIcon() : Identifier
+    fun getAppIcon(): Identifier
+
+    /**
+     * Method to check if the Application should be excluded from the HomeScreen
+     */
+    fun isExcludedFromHomeScreen(): Boolean
 
     companion object {
         val CODEC: Codec<PhoneApplication> = PHONE_APPLICATION_REGISTRY.byNameCodec()

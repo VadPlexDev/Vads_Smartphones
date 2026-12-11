@@ -19,26 +19,28 @@ fun initializeNetworking() {
     //PhoneOnOffPacketPayload
     ServerPlayNetworking.registerGlobalReceiver(
         PhoneOnOffPacketPayload.TYPE
-    ) { payload, _ ->
+    ) { payload, context ->
+        val targetItemStack = context.player().inventory.getItem(payload.targetItemStackSlot)
         //Has to be a packet to ensure synchronization between Client and Server
-        payload.targetItemStack[VadsSmartphonesDataComponents.PHONE_ON_OFF] = payload.onOff
+        targetItemStack[VadsSmartphonesDataComponents.PHONE_ON_OFF] = payload.onOff
         //Mirror logic from PhoneItem turnOn() / turnOff()
         //If onOff is true, it is turned
         if (payload.onOff) {
-            if (!payload.targetItemStack.has(PHONE_TURNED_OFF_TICK)) {
-                payload.targetItemStack[LAST_CHARGE_DRAIN_TICK] = payload.gameTime
+            if (!targetItemStack.has(PHONE_TURNED_OFF_TICK)) {
+                targetItemStack[LAST_CHARGE_DRAIN_TICK] = payload.gameTime
             }
         }
         //If onOff is false, we want to turn off, therefore we need to update the turned off tick
         else {
-            payload.targetItemStack[PHONE_TURNED_OFF_TICK] = payload.gameTime
+            targetItemStack[PHONE_TURNED_OFF_TICK] = payload.gameTime
         }
     }
 
     //PhoneProfilePackoutLayout
-    ServerPlayNetworking.registerGlobalReceiver(PhoneProfilePacketPayload.TYPE) { payload, _ ->
+    ServerPlayNetworking.registerGlobalReceiver(PhoneProfilePacketPayload.TYPE) { payload, context ->
+        val targetItemStack = context.player().inventory.getItem(payload.targetItemStackSlot)
         // Ensure that the itemStack is registered on the server too
-        payload.targetItemStack[PHONE_PROFILE] = payload.phoneProfile
+        targetItemStack[PHONE_PROFILE] = payload.phoneProfile
     }
     LOGGER.info("Initializing networking for $MOD_ID")
 }

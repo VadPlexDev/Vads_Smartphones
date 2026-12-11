@@ -3,10 +3,17 @@ package de.kobyakov.vads_smartphones.client.gui.phone.applications
 import de.kobyakov.vads_smartphones.client.gui.layout.CustomizableScrollableLayout
 import de.kobyakov.vads_smartphones.client.gui.phone.PhoneScreen
 import de.kobyakov.vads_smartphones.client.gui.widget.scroll.ScrollbarSettingsUtils
+import de.kobyakov.vads_smartphones.data.VadsSmartphonesDataComponents
+import de.kobyakov.vads_smartphones.util.phone.PhoneApplication
 import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.components.Button
+import net.minecraft.client.gui.components.ImageButton
+import net.minecraft.client.gui.components.StringWidget
+import net.minecraft.client.gui.components.WidgetSprites
+import net.minecraft.client.gui.layouts.GridLayout
 import net.minecraft.client.gui.layouts.Layout
 import net.minecraft.client.gui.layouts.LayoutElement
-import net.minecraft.client.gui.layouts.LinearLayout
+import net.minecraft.network.chat.Component
 
 object HomeScreenApplication {
     fun createCustomizableScrollBarForHomescreen(
@@ -29,7 +36,6 @@ object HomeScreenApplication {
             .minWidth(maxWidth)
             .minHeight(maxHeight)
             .scrollbarSpacing(2)
-            //TODO: Investigate why this ReserveStartegy renders wrong
             .reserveStrategy(CustomizableScrollableLayout.ReserveStrategy.BOTH)
             .scrollbarSettings(
                 ScrollbarSettingsUtils.settingsWithDefaultScroller(
@@ -43,11 +49,49 @@ object HomeScreenApplication {
     }
 
     fun homeScreenContent(phoneScreen: PhoneScreen): List<Layout> {
-        val width = phoneScreen.phoneItemDisplayWidth
         val font = phoneScreen.font
-        val content = LinearLayout.vertical().spacing(2)
-        //TODO: Add content.addChild() for dynamic applications
-        // Read applications from PhoneProfile
+        val content = GridLayout().spacing(2)
+        // GridLayout deals with rows and columns.
+        // We have a spacing between children of 2 in all directions
+        // So for width we have:
+        // displayWidth = 2 + child + 2 + child + 2 + child +2 etc.
+        // All Applications (Will be buttons) have to be exactly square.
+        // The design:
+        // app1 app2 app3
+        // app4 app5 app6 ...
+        // Three apps per row.
+        // So: width (per icon) = (phoneDisplayWidth - 8 (for spacing) ) / 3
+        val width = (phoneScreen.phoneItemDisplayWidth - 8) / 3
+        // Add a padding to the top
+        content.addChild(
+            // Padding
+            StringWidget(phoneScreen.phoneItemDisplayWidth, 5, Component.empty(), font), 0, 0
+        )
+        // We go through the list of installed apps, and filter out exludables
+        phoneScreen.phoneItemStack[VadsSmartphonesDataComponents.PHONE_PROFILE]!!
+            .installedApplications
+            .filter { !it.isExcludedFromHomeScreen() }
+            .forEachIndexed { index, application ->
+                // We need to infer 2 things:
+                // 1. Placement in column: we take index mod 3. So first element is 0, second 1, third 2
+                // 2. Placement in row: We divide by 3 (automatic floor by Kotlin). This should place it right
+                content.addChild(
+                    appIconButton(application, width) { _ -> phoneScreen.setApplication(application) },
+                    // Add a row because of padding row
+                    index / 3 + 1,
+                    index % 3
+                )
+            }
         return listOf(content)
+    }
+
+    private fun appIconButton(phoneApp: PhoneApplication, length: Int, onPress: Button.OnPress): ImageButton {
+        return ImageButton(
+            length,
+            length,
+            WidgetSprites(phoneApp.getAppIcon()),
+            onPress,
+            Component.empty()
+        )
     }
 }

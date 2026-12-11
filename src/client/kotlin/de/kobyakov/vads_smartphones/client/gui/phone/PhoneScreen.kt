@@ -8,13 +8,15 @@ import de.kobyakov.vads_smartphones.client.util.PhoneApplicationFactoryAndSuppli
 import de.kobyakov.vads_smartphones.client.util.PhoneApplicationFactoryAndSupplierHolder.Companion.get
 import de.kobyakov.vads_smartphones.data.VadsSmartphonesDataComponents
 import de.kobyakov.vads_smartphones.items.phone.PhoneItem
+import de.kobyakov.vads_smartphones.networking.payload.PhoneProfilePacketPayload
+import de.kobyakov.vads_smartphones.util.phone.PhoneApplication
 import de.kobyakov.vads_smartphones.util.phone.PhoneProfile
+import de.kobyakov.vads_smartphones.util.phone.VadsSmartphonesDefaultPhoneApplications
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.gui.components.AbstractContainerWidget
-import net.minecraft.client.gui.components.AbstractWidget
-import net.minecraft.client.gui.components.Renderable
+import net.minecraft.client.gui.components.*
 import net.minecraft.client.gui.layouts.Layout
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.MouseButtonEvent
@@ -62,6 +64,19 @@ open class PhoneScreen(
     //Keep a reference to the rendered widgets. Used to remove the widgets when phone turned off
     private var currentPhoneAppScreenLayout: Layout? = null
 
+    // Reference to the home-screen-button :)
+    // Allows exit from any app
+    private val backToHomeScreenButton = ImageButton(
+        0,
+        0,
+        phoneItemDisplayWidth / 10,
+        phoneItemDisplayWidth / 10,
+        WidgetSprites(VadsSmartphones.id("phone/button/test_button.png"))
+    ) { _ ->
+        println("BUTTON CLICKED")
+        this.setApplication(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN)
+    }
+
     override fun init() {
         super.init()
         this.addRenderableOnly(
@@ -108,7 +123,10 @@ open class PhoneScreen(
 
     override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
         super.extractRenderState(graphics, mouseX, mouseY, a)
-
+        // Add the return button
+        if (this.profile.currentApplication != VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN) {
+            backToHomeScreenButton.extractRenderState(graphics, mouseX, mouseY, a)
+        }
         //Overlay corners to have the effect of a rounded screen.
         //Makes GUI prettier and the screen rendering simpler
         val x = (this.width - phoneItemDisplayWidth) / 2
@@ -133,6 +151,8 @@ open class PhoneScreen(
             if (it is AbstractWidget) removeWidget(it)
         }
         this.currentPhoneAppScreenLayout = null
+        // Remove the button in all cases. It will be readded if needed
+        removeWidget(backToHomeScreenButton)
     }
 
     private fun addPhoneApplicationScreenWidget(x: Int, y: Int) {
@@ -161,6 +181,16 @@ open class PhoneScreen(
             }
         }
 
+        // If not Home Screen, add a back button to come back to HOME_SCREEN
+        // Has to be added before the Layout, as else it would not function properly
+        if (this.profile.currentApplication != VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN) {
+            backToHomeScreenButton.x = x + 2
+            backToHomeScreenButton.y = y + 2
+            // Only add
+            this.addWidget(
+                backToHomeScreenButton
+            )
+        }
         // Prepare the inner workings
         this.currentPhoneAppScreenLayout?.arrangeElements()
         this.currentPhoneAppScreenLayout?.visitChildren {
@@ -169,18 +199,6 @@ open class PhoneScreen(
                 this.addRenderableWidget(it)
             }
         }
-        // If not Home Screen, add a back button
-//        if (this.profile.currentApplication != VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN) {
-//            this.addRenderableWidget(
-//                ImageButton(
-//                    x + 2,
-//                    y + 2,
-//                    phoneItemDisplayWidth / 10,
-//                    phoneItemDisplayWidth / 10,
-//                    WidgetSprites(VadsSmartphones.id("textures/gui/home_screen_app.png")),
-//                    { btn -> })
-//            )
-//        }
     }
 
     private fun renderScreen(graphics: GuiGraphicsExtractor, x: Int, y: Int) {
@@ -206,6 +224,25 @@ open class PhoneScreen(
         }
     }
 
+    /**
+     * Method to set the current application of the app. Recommended to use this as it also handles Client->Server networking
+     */
+    fun setApplication(phoneApplication: PhoneApplication) {
+        // As profile is mutable, it needs to be updated here. Even on Server
+        ClientPlayNetworking.send(
+            PhoneProfilePacketPayload(
+                Minecraft.getInstance().player!!.inventory.findSlotMatchingItem(
+                    this.phoneItemStack
+                ),
+                this.profile
+            )
+        )
+        // First sync to server, then change client side
+        this.profile.currentApplication = phoneApplication
+        // Then remove widget to rebuild
+        removeCurrentPhoneScreenWidget()
+    }
+
     override fun resize(width: Int, height: Int) {
         super.resize(width, height)
         //Force rebuilding of Scrollable Widget
@@ -215,6 +252,10 @@ open class PhoneScreen(
 
     override fun isInGameUi(): Boolean {
         return true
+    }
+
+    override fun isPauseScreen(): Boolean {
+        return false
     }
 
     private fun Layout.positionedAt(x: Int, y: Int): Layout {
@@ -231,10 +272,11 @@ open class PhoneScreen(
             )
         }
 
-        private val PHONE_GUI_BACKGROUND_TEXTURE = VadsSmartphones.id("textures/gui/phone_background_colorless.png")
+        private val PHONE_GUI_BACKGROUND_TEXTURE =
+            VadsSmartphones.id("textures/gui/phone/screen/phone_background_colorless.png")
         private val PHONE_GUI_CORNERS_TEXTURE =
-            VadsSmartphones.id("textures/gui/phone_foreground_corners_colorless.png")
-        private val PHONE_GUI_SCREEN_OFF_TEXTURE = VadsSmartphones.id("textures/gui/phone_screen_off.png")
+            VadsSmartphones.id("textures/gui/phone/screen/phone_foreground_corners_colorless.png")
+        private val PHONE_GUI_SCREEN_OFF_TEXTURE = VadsSmartphones.id("textures/gui/phone/screen/phone_screen_off.png")
     }
 
     private class DebugLabel(

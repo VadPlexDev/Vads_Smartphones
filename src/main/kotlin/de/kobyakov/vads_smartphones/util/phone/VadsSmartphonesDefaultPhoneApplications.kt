@@ -12,7 +12,13 @@ object VadsSmartphonesDefaultPhoneApplications {
     val HOME_SCREEN = Registry.register(
         PHONE_APPLICATION_REGISTRY,
         VadsSmartphones.id("home_screen"),
-        DefaultPhoneApplication(VadsSmartphones.id("textures/gui/home_screen_app.png"))
+        HiddenDefaultPhoneApplication(VadsSmartphones.id("phone/app_icons/home_screen_app.png"))
+    )
+
+    val DEBUG_APP = Registry.register(
+        PHONE_APPLICATION_REGISTRY,
+        VadsSmartphones.id("debug_app"),
+        DefaultPhoneApplication(VadsSmartphones.id("phone/app_icons/debug_app.png"))
     )
 
 
@@ -20,16 +26,33 @@ object VadsSmartphonesDefaultPhoneApplications {
         LOGGER.info("Registering Default Phone Applications for $MOD_ID")
     }
 
-    // Marker class, just for implementation. Maybe extended further on
-    class DefaultPhoneApplication : PhoneApplication {
+    class DefaultPhoneApplication(
         private val appIcon: Identifier
-
-        internal constructor(appIcon: Identifier) {
-            this.appIcon = appIcon
-        }
+    ) : PhoneApplication {
 
         override fun getAppIcon(): Identifier {
             return this.appIcon
         }
+
+        override fun isExcludedFromHomeScreen(): Boolean {
+            return false
+        }
+    }
+
+    /**
+     * The "hidden" means that it will now show up in the HomeScreen Application etc.
+     * Example: The HomeScreen is a Hidden Application
+     */
+    class HiddenDefaultPhoneApplication(
+        private val appIcon: Identifier
+    ) : PhoneApplication {
+        override fun getAppIcon(): Identifier {
+            return appIcon
+        }
+
+        override fun isExcludedFromHomeScreen(): Boolean {
+            return true
+        }
+
     }
 }

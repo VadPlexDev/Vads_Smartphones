@@ -21,7 +21,10 @@ data class PhoneProfile(
         UUID.fromString("00000000-0000-0000-0000-000000000000"),
         VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN,
         mutableMapOf(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN to DEBUG_DISPLAY_TEXTURE),
-        mutableListOf(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN)
+        mutableListOf(
+            VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN,
+            VadsSmartphonesDefaultPhoneApplications.DEBUG_APP
+        )
     )
 
     companion object {
@@ -34,7 +37,10 @@ data class PhoneProfile(
             UUID.randomUUID(),
             VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN,
             mutableMapOf(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN to DEBUG_DISPLAY_TEXTURE),
-            mutableListOf(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN)
+            mutableListOf(
+                VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN,
+                VadsSmartphonesDefaultPhoneApplications.DEBUG_APP
+            )
         )
 
         @JvmStatic
@@ -72,6 +78,6 @@ data class PhoneProfile(
         }
 
         //TODO: Change to "cooler" background texture and move to a collection class
-        private val DEBUG_DISPLAY_TEXTURE = VadsSmartphones.id("textures/gui/debug_phone_gui_screen.png")
+        private val DEBUG_DISPLAY_TEXTURE = VadsSmartphones.id("textures/gui/phone/screen/debug_phone_gui_screen.png")
     }
 }

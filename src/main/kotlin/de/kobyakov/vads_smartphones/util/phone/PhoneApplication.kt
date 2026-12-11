@@ -6,11 +6,17 @@ import de.kobyakov.vads_smartphones.util.VadsSmartphonesRegistries.PHONE_APPLICA
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
+import net.minecraft.resources.Identifier
 
 /**
  * Interface used as a standard to make working with Apps easier
  */
 interface PhoneApplication {
+    /**
+     * Method for obtaining a icon that can be rendered in the App. The implementation is up to the specific App Stereotype
+     */
+    fun getAppIcon() : Identifier
+
     companion object {
         val CODEC: Codec<PhoneApplication> = PHONE_APPLICATION_REGISTRY.byNameCodec()
 

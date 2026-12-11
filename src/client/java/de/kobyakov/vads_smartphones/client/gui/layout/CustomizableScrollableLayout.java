@@ -50,7 +50,11 @@ public class CustomizableScrollableLayout implements Layout, BackgroundImageComp
             final Component message, ReserveStrategy reserveStrategy,
             final int maxHeight,
             final int maxWidth,
-            final Integer scrollRate, boolean autoconfigureWidth, ScrollbarAlignment scrollbarAlignment
+            final int minWidth,
+            final int minHeight,
+            final Integer scrollRate,
+            boolean autoconfigureWidth,
+            ScrollbarAlignment scrollbarAlignment
     ) {
         this.scrollbarSpacing = scrollbarSpacing == null ? 0 : scrollbarSpacing;
         this.autoconfigureWidth = autoconfigureWidth;
@@ -62,6 +66,8 @@ public class CustomizableScrollableLayout implements Layout, BackgroundImageComp
         this.reserveStrategy = reserveStrategy;
         this.maxHeight = maxHeight;
         this.maxWidth = maxWidth;
+        this.minWidth = minWidth;
+        this.minHeight = minHeight;
         this.container = new Container(
                 minecraft,
                 maxWidth,
@@ -369,6 +375,8 @@ public class CustomizableScrollableLayout implements Layout, BackgroundImageComp
         private ScrollbarAlignment scrollbarAlignment = ScrollbarAlignment.RIGHT;
         private int maxHeight;
         private int maxWidth;
+        private int minHeight;
+        private int minWidth;
         // Default parameter is true
         private boolean autoconfigureWidth = true;
         private Integer scrollRate;
@@ -443,6 +451,16 @@ public class CustomizableScrollableLayout implements Layout, BackgroundImageComp
             return this;
         }
 
+        public CustomizableScrollableLayoutBuilder minHeight(int minHeight) {
+            this.minHeight = minHeight;
+            return this;
+        }
+
+        public CustomizableScrollableLayoutBuilder minWidth(int minWidth) {
+            this.minWidth = minWidth;
+            return this;
+        }
+
         /**
          * Allows customization of the scrollRate for the scrollbar settings. IS OVERRIDEN if
          * a suitable ScrollbarSettings instance is provided.
@@ -453,11 +471,11 @@ public class CustomizableScrollableLayout implements Layout, BackgroundImageComp
         }
 
         public CustomizableScrollableLayout build() {
-            return new CustomizableScrollableLayout(this.minecraft, this.scrollbarSettings, this.backgroundTexture, this.content, this.scrollbarSpacing, this.message, this.reserveStrategy, this.maxHeight, this.maxWidth, this.scrollRate, this.autoconfigureWidth, this.scrollbarAlignment);
+            return new CustomizableScrollableLayout(this.minecraft, this.scrollbarSettings, this.backgroundTexture, this.content, this.scrollbarSpacing, this.message, this.reserveStrategy, this.maxHeight, this.maxWidth,this.minWidth, this.minHeight, this.scrollRate, this.autoconfigureWidth, this.scrollbarAlignment);
         }
 
         public String toString() {
-            return "CustomizableScrollableLayout.CustomizableScrollableLayoutBuilder(minecraft=" + this.minecraft + ", scrollbarSettings=" + this.scrollbarSettings + ", backgroundTexture=" + this.backgroundTexture + ", content=" + this.content + ", scrollbarSpacing=" + this.scrollbarSpacing + ", message=" + this.message + ", reserveStrategy=" + this.reserveStrategy + ", maxWidth=" + this.maxWidth + ", maxHeight=" + this.maxHeight + ", autoconfigureWidth=" + this.autoconfigureWidth + ", scrollbarAlignment=" + this.scrollbarAlignment + ")";
+            return "CustomizableScrollableLayout.CustomizableScrollableLayoutBuilder(minecraft=" + this.minecraft + ", scrollbarSettings=" + this.scrollbarSettings + ", backgroundTexture=" + this.backgroundTexture + ", content=" + this.content + ", scrollbarSpacing=" + this.scrollbarSpacing + ", message=" + this.message + ", reserveStrategy=" + this.reserveStrategy + ", maxWidth=" + this.maxWidth + ", maxHeight=" + this.maxHeight+ ", minWidth=" + this.minWidth + ", minHeight=" + this.minHeight + ", autoconfigureWidth=" + this.autoconfigureWidth + ", scrollbarAlignment=" + this.scrollbarAlignment + ")";
         }
     }
 }

@@ -26,6 +26,8 @@ object HomeScreenApplication {
             .content(content[0] as Layout)
             .maxWidth(maxWidth)
             .maxHeight(maxHeight)
+            .minWidth(maxWidth)
+            .minHeight(maxHeight)
             .scrollbarSpacing(2)
             //TODO: Investigate why this ReserveStartegy renders wrong
             .reserveStrategy(CustomizableScrollableLayout.ReserveStrategy.BOTH)

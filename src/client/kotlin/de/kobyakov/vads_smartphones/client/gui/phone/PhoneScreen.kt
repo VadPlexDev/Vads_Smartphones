@@ -81,7 +81,7 @@ open class PhoneScreen(
         val x = (this.width - phoneItemDisplayWidth) / 2
         val y = (this.height - phoneItemDisplayHeight) / 2
 
-        renderScreen(graphics, x, y, phoneColor)
+        renderScreen(graphics, x, y)
     }
 
     //Is rendered BEFORE the rest of extractBackground
@@ -169,9 +169,21 @@ open class PhoneScreen(
                 this.addRenderableWidget(it)
             }
         }
+        // If not Home Screen, add a back button
+//        if (this.profile.currentApplication != VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN) {
+//            this.addRenderableWidget(
+//                ImageButton(
+//                    x + 2,
+//                    y + 2,
+//                    phoneItemDisplayWidth / 10,
+//                    phoneItemDisplayWidth / 10,
+//                    WidgetSprites(VadsSmartphones.id("textures/gui/home_screen_app.png")),
+//                    { btn -> })
+//            )
+//        }
     }
 
-    private fun renderScreen(graphics: GuiGraphicsExtractor, x: Int, y: Int, phoneColor: Int) {
+    private fun renderScreen(graphics: GuiGraphicsExtractor, x: Int, y: Int) {
         val phoneOn = phoneItemStack[VadsSmartphonesDataComponents.PHONE_ON_OFF]!!
         if (phoneOn) {
             if (this.currentPhoneAppScreenLayout == null) {

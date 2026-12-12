@@ -2,12 +2,12 @@ package de.kobyakov.vads_smartphones.client.gui.phone.applications
 
 import de.kobyakov.vads_smartphones.client.gui.layout.CustomizableScrollableLayout
 import de.kobyakov.vads_smartphones.client.gui.phone.PhoneScreen
+import de.kobyakov.vads_smartphones.client.gui.widget.rounded_button.RoundedImageButton
 import de.kobyakov.vads_smartphones.client.gui.widget.scroll.ScrollbarSettingsUtils
 import de.kobyakov.vads_smartphones.data.VadsSmartphonesDataComponents
 import de.kobyakov.vads_smartphones.util.phone.PhoneApplication
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.components.Button
-import net.minecraft.client.gui.components.ImageButton
 import net.minecraft.client.gui.components.StringWidget
 import net.minecraft.client.gui.components.WidgetSprites
 import net.minecraft.client.gui.layouts.GridLayout
@@ -86,13 +86,14 @@ object HomeScreenApplication {
         return listOf(content)
     }
 
-    private fun appIconButton(phoneApp: PhoneApplication, length: Int, onPress: Button.OnPress): ImageButton {
-        return ImageButton(
+    private fun appIconButton(phoneApp: PhoneApplication, length: Int, onPress: Button.OnPress): RoundedImageButton {
+        return RoundedImageButton(
             length,
             length,
             WidgetSprites(phoneApp.getAppIcon()),
             onPress,
-            Component.empty()
+            Component.empty(),
+            5f
         )
     }
 }

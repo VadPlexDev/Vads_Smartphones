@@ -78,6 +78,6 @@ data class PhoneProfile(
         }
 
         //TODO: Change to "cooler" background texture and move to a collection class
-        private val DEBUG_DISPLAY_TEXTURE = VadsSmartphones.id("textures/gui/phone/screen/debug_phone_gui_screen.png")
+        private val DEBUG_DISPLAY_TEXTURE = VadsSmartphones.id("textures/gui/phone/screen/debug_phone_off.png")
     }
 }

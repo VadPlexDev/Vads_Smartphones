@@ -12,13 +12,13 @@ object VadsSmartphonesDefaultPhoneApplications {
     val HOME_SCREEN = Registry.register(
         PHONE_APPLICATION_REGISTRY,
         VadsSmartphones.id("home_screen"),
-        HiddenDefaultPhoneApplication(VadsSmartphones.id("phone/app_icons/home_screen_app.png"))
+        HiddenDefaultPhoneApplication(VadsSmartphones.id("phone/app_icons/home_screen_app"))
     )
 
     val DEBUG_APP = Registry.register(
         PHONE_APPLICATION_REGISTRY,
         VadsSmartphones.id("debug_app"),
-        DefaultPhoneApplication(VadsSmartphones.id("phone/app_icons/debug_app.png"))
+        DefaultPhoneApplication(VadsSmartphones.id("phone/app_icons/debug_app"))
     )
 
 

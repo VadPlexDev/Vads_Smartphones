@@ -9,6 +9,7 @@ import de.kobyakov.vads_smartphones.client.util.PhoneApplicationFactoryAndSuppli
 import de.kobyakov.vads_smartphones.data.VadsSmartphonesDataComponents
 import de.kobyakov.vads_smartphones.items.phone.PhoneItem
 import de.kobyakov.vads_smartphones.networking.payload.PhoneProfilePacketPayload
+import de.kobyakov.vads_smartphones.util.InventoryUtils
 import de.kobyakov.vads_smartphones.util.phone.PhoneApplication
 import de.kobyakov.vads_smartphones.util.phone.PhoneProfile
 import de.kobyakov.vads_smartphones.util.phone.VadsSmartphonesDefaultPhoneApplications
@@ -71,9 +72,8 @@ open class PhoneScreen(
         0,
         phoneItemDisplayWidth / 10,
         phoneItemDisplayWidth / 10,
-        WidgetSprites(VadsSmartphones.id("phone/button/test_button.png"))
+        WidgetSprites(VadsSmartphones.id("phone/button/test_button"))
     ) { _ ->
-        println("BUTTON CLICKED")
         this.setApplication(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN)
     }
 
@@ -231,8 +231,9 @@ open class PhoneScreen(
         // As profile is mutable, it needs to be updated here. Even on Server
         ClientPlayNetworking.send(
             PhoneProfilePacketPayload(
-                Minecraft.getInstance().player!!.inventory.findSlotMatchingItem(
-                    this.phoneItemStack
+                InventoryUtils.phoneItemStackMatchingProfileIdSlot(
+                    this.phoneItemStack,
+                    Minecraft.getInstance().player!!.inventory
                 ),
                 this.profile
             )

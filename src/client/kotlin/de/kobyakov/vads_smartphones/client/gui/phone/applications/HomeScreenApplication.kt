@@ -48,20 +48,21 @@ object HomeScreenApplication {
             .build()
     }
 
+    private const val HOME_SCREEN_SPACING = 5
     fun homeScreenContent(phoneScreen: PhoneScreen): List<Layout> {
         val font = phoneScreen.font
-        val content = GridLayout().spacing(2)
+        val content = GridLayout().spacing(HOME_SCREEN_SPACING)
         // GridLayout deals with rows and columns.
-        // We have a spacing between children of 2 in all directions
+        // We have a spacing between children of w in all directions
         // So for width we have:
-        // displayWidth = 2 + child + 2 + child + 2 + child +2 etc.
+        // displayWidth = w + child + w + child + w + child + w etc.
         // All Applications (Will be buttons) have to be exactly square.
         // The design:
         // app1 app2 app3
         // app4 app5 app6 ...
         // Three apps per row.
-        // So: width (per icon) = (phoneDisplayWidth - 8 (for spacing) ) / 3
-        val width = (phoneScreen.phoneItemDisplayWidth - 8) / 3
+        // So: width (per icon) = (phoneDisplayWidth - 4*w (for spacing) ) / 3
+        val width = (phoneScreen.phoneItemDisplayWidth - 4 * HOME_SCREEN_SPACING) / 3
         // Add a padding to the top
         content.addChild(
             // Padding

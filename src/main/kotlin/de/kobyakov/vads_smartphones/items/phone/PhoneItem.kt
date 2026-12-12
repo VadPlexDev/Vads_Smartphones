@@ -11,6 +11,7 @@ import de.kobyakov.vads_smartphones.networking.payload.PhoneOnOffPacketPayload
 import de.kobyakov.vads_smartphones.networking.payload.PhoneProfilePacketPayload
 import de.kobyakov.vads_smartphones.statistics.PHONES_CREATED
 import de.kobyakov.vads_smartphones.statistics.PHONE_OPENED
+import de.kobyakov.vads_smartphones.util.InventoryUtils
 import de.kobyakov.vads_smartphones.util.phone.PhoneProfile
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import net.minecraft.core.component.DataComponents
@@ -140,7 +141,7 @@ class PhoneItem : Item {
                 ClientPlayNetworking.send(
                     PhoneOnOffPacketPayload(
                         true,
-                        player.inventory.findSlotMatchingItem(itemStack),
+                        InventoryUtils.phoneItemStackMatchingProfileIdSlot(itemStack, player.inventory),
                         level.gameTime
                     )
                 )
@@ -167,7 +168,7 @@ class PhoneItem : Item {
                 ClientPlayNetworking.send(
                     PhoneOnOffPacketPayload(
                         false,
-                        player.inventory.findSlotMatchingItem(itemStack),
+                        InventoryUtils.phoneItemStackMatchingProfileIdSlot(itemStack, player.inventory),
                         level.gameTime
                     )
                 )

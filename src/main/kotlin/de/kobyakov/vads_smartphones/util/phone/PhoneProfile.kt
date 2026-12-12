@@ -39,7 +39,8 @@ data class PhoneProfile(
             mutableMapOf(VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN to DEBUG_DISPLAY_TEXTURE),
             mutableListOf(
                 VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN,
-                VadsSmartphonesDefaultPhoneApplications.DEBUG_APP
+                VadsSmartphonesDefaultPhoneApplications.DEBUG_APP,
+                VadsSmartphonesDefaultPhoneApplications.DEBUG_APP_2
             )
         )
 

@@ -21,6 +21,12 @@ object VadsSmartphonesDefaultPhoneApplications {
         DefaultPhoneApplication(VadsSmartphones.id("phone/app_icons/debug_app"))
     )
 
+    val DEBUG_APP_2 = Registry.register(
+        PHONE_APPLICATION_REGISTRY,
+        VadsSmartphones.id("debug_app_2"),
+        DefaultPhoneApplication(VadsSmartphones.id("phone/app_icons/debug_app"))
+    )
+
 
     fun initialize() {
         LOGGER.info("Registering Default Phone Applications for $MOD_ID")

@@ -8,6 +8,7 @@ import de.kobyakov.vads_smartphones.client.util.PhoneApplicationFactoryAndSuppli
 import de.kobyakov.vads_smartphones.util.VadsSmartphonesRegistries
 import de.kobyakov.vads_smartphones.util.phone.PhoneApplication
 import de.kobyakov.vads_smartphones.util.phone.VadsSmartphonesDefaultPhoneApplications.DEBUG_APP
+import de.kobyakov.vads_smartphones.util.phone.VadsSmartphonesDefaultPhoneApplications.DEBUG_APP_2
 import de.kobyakov.vads_smartphones.util.phone.VadsSmartphonesDefaultPhoneApplications.HOME_SCREEN
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap
 
@@ -53,6 +54,12 @@ object VadsSmartphonesClientPhoneApplicationRegistry {
         )
         register(
             DEBUG_APP, PhoneApplicationFactoryAndSupplierHolder(
+                layoutFactory = HomeScreenApplication::createCustomizableScrollBarForHomescreen,
+                layoutElementsSupplier = DebugApplication::debugScreenContent
+            )
+        )
+        register(
+            DEBUG_APP_2, PhoneApplicationFactoryAndSupplierHolder(
                 layoutFactory = HomeScreenApplication::createCustomizableScrollBarForHomescreen,
                 layoutElementsSupplier = DebugApplication::debugScreenContent
             )

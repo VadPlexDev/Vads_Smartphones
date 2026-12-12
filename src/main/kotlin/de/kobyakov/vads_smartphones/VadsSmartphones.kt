@@ -26,5 +26,6 @@ object VadsSmartphones : ModInitializer {
         LOGGER.info("Loaded Vad's Smartphones :)")
     }
 
+    @JvmStatic
     fun id(path: String): Identifier = Identifier.fromNamespaceAndPath(MOD_ID, path)
 }
